@@ -52,6 +52,7 @@ function findDuplicates(nums1,nums2){
 
 let array1 = [1,2,3];
 let array2 = [2,3,4];
+
 console.log(findDuplicates(array1, array2));
  
 const a = { x: 1 };

@@ -63,6 +63,23 @@ console.log(responseTime(responseTimes));
 
 // eComms ETL - Minimum Bit Flips to Convert Number
 
+function minBitFlips(start,goal){
+    let x = start ^ goal;
+    console.log(x);
+    let count = 0;
+    
+    while(x !== 0){
+         x = x & x-1;
+        count++;
+    }
+    
+    return count;
+}
+
+console.log(minBitFlips(10, 7)); 
+
+
+
 
 /**
 

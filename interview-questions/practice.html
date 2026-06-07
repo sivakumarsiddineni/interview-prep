@@ -289,9 +289,9 @@ function print(){
 print(); // undefined
 
 // polyfill for filter method
-Array.prototype.myFilter=function (callBack){
+Array.prototype.myFilter = function (callBack){
     const result=[];
-    for(let i =0;i<this.length; i++){
+    for(let i =0;i < this.length; i++){
         if(callBack(this[i],i,this)){
           result.push(this[i])
         }
@@ -304,7 +304,7 @@ const nums = [1, 2, 3, 4, 5];
 const resultData = nums.myFilter((res)=>res > 3);
 
 // ployfill for Reduce method 
-Array.prototype.myReduce =function (callBack,initialValue){
+Array.prototype.myReduce = function (callBack,initialValue){
     let accumulator = initialValue;
     let startIndex = 0;
     for(let i=0;i<this.length;i++){
@@ -371,6 +371,7 @@ console.log(moveDuplicatesRight([4, 5, 6, 4, 3, 6, 2, 2, 7]));
 
 
 // bubble sort algorithm 
+
 
 
 

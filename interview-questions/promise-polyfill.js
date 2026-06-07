@@ -74,3 +74,4 @@ Promise.myAny = function (promises){
 }
 
 
+// what tokens are send in headers can i send coikes ?

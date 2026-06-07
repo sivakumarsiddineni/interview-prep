@@ -73,3 +73,14 @@ Scenario-Based Questions (System Design Level)
 
 
 
+<!-- Two Sum (HashMap)
+👉 Subarray Sum = K (Prefix Sum)
+👉 Longest Substring Without Repeating Characters
+👉 Sliding Window Problems
+👉 Rotate Array
+👉 Merge Intervals
+👉 Majority Element
+👉 Longest Increasing Subsequence
+👉 BFS Shortest Path
+👉 Cycle Detection
+👉 Union-Find -->

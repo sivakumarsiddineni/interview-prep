@@ -12,7 +12,7 @@
                 path.pop();
             }
         }
-        backtrack([], 0)
+        backtrack([], 0);
         return result;
     }
 
@@ -43,8 +43,3 @@ function permutations(nums) {
 }
 
 console.log(permutations([1, 2, 3]))
-
-
-
-
-
