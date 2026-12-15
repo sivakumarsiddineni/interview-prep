@@ -1,9 +1,50 @@
-<html>
 
-</html>
+Round 1 (JS + Algo):
+-> Currying-based output and implementation questions
+-> Problem solving: Find unique employee per organization
+-> Working of Promises (event loop + microtask queue)
+-> React class component lifecycle (mounting → updating → unmounting)
+
+
+Round 2 (Advanced JS + Rendering Concepts):
+-> Reflow vs Repaint in browser rendering
+-> CSS animations: why transform is preferred over other properties
+-> Event propagation: Bubbling vs Capturing, use cases, why it happens
+-> Debounce vs Throttle with polyfill explanations
+-> Write a Promise polyfill with multiple use cases
+
+Round 3 (System Design + High-Level Algo):
+-> Create React-like class components using ES5
+-> Use createInstance to instantiate components without the new keyword
+ > Write an async scheduler that runs async tasks in parallel with max concurrency limit
+-> Big list rendering optimisation: windowing & virtualized lists
 
 <script>
     //wipro interview  hash map  or add sum two array elements 
+
+
+// Multiply consecutive even numbers in an array and keep the last even number as is
+function multiplyEvenNumbers(arr){
+
+  let nums = arr.filter((res)=> res % 2 === 0);
+  
+  let result = [];
+
+  for(let i=0; i < nums.length-1; i++){
+     result.push(nums[i] * nums[i+1]);
+  }
+
+  if (nums.length > 0) {
+      result.push(nums[nums.length-1]);
+  }
+  // result.push(nums[nums.length-1]);
+  
+  return result;
+}
+
+
+console.log(multiplyEvenNumbers([1, 2, 3, 4, 5, 6, 7, 8, 9, 2]));
+
     function hasMap(arr, target) {
         let map = new Map();
         for (let i = 0; i < arr.length; i++) {
@@ -266,9 +307,9 @@ debounceCall('abc');
 function throttle(func,dealy){
     let lastCall=0;
     return function(...args){
-        const date = new Date.now();
+        const date = Date.now();
         if(date-lastCall >= dealy){
-            func.apply(this.args);
+            func.apply(this, args);
             lastCall=date
         }
     }
@@ -377,3 +418,87 @@ console.log(moveDuplicatesRight([4, 5, 6, 4, 3, 6, 2, 2, 7]));
 
 
 </script>
+
+
+
+// Happy hours 20 discount
+
+// Regular time no discount 
+
+// Peak time 20% surcharge 
+
+
+// Here two inputs (date and time, price the product);  
+
+// factory design pattern to solve the discount calculation based on time of day
+
+
+// Happy hours timings morning ( 6 to 12);
+
+// Regular time no discount (12 to 6);
+
+// Peak time 20% surcharge  (6 to 11)
+
+//     Function findDiscountPrice(){
+//     }
+
+function findDiscountPrice(time,price){
+   //  let getTime = 
+   if(time  ){
+      return (price  / 20) * 100 
+   } else if(time === '6'){
+       return price
+   }else{
+     let  price 
+   }
+
+}
+
+findDiscountPrice(12,200);
+
+// [
+// {Name: 'James',Designation: 'SE',Id: '1'},
+// {Name: 'John',Designation: 'SE',Id: '2'},
+// {Name: 'Tony',Designation: 'Manager',Id: '3'}
+// ]
+ 
+ 
+
+
+
+Angular
+1. How do you pass data between two components?
+2. What is directive? what are the directive available in angular? how to create and use custom directive?
+3. What is DI and how does Angular implement it?
+4. What is a guard? Explain each guard present in angular.
+5. What is the difference between Subject, BehaviorSubject, ReplaySubject?
+6. Difference between Observable and Promise.
+7. How do you avoid memory leaks in angular?
+8. Perfomance optimization
+9. why to use change detection ? 
+10. Template-driven vs Reactive forms 
+11. What is lazy loading? How do you implement it?
+12. What is trackBy in *ngFor and why does it matter?
+13. What is Server-Side Rendering (SSR) with Angula?
+14. How do you handle errors in RxJS?
+15. How to handle state of the application using NgRx?
+
+React
+1. useMemo vs useCallback and their Syntex
+2. Cleanup functions in useEffect and their Syntex
+3. What is the useRef hook in React and when should it be used?
+4. What is the useReducer hook in React and when should it be used?
+5. What are React Fragments used for?
+6. What does re-rendering mean in React?
+7. What are error boundaries in React for?
+8. Explain what React hydration is
+9. How would one optimize the performance of React contexts to
+reduce rerenders?
+10. Explain server-side rendering of React applications and its benefits
+11. Explain the use of the Context API 
+12. How does the virtual DOM in React work? What are its benefits and
+downsides?
+13. What is React Fiber and how is it an improvement over the previous
+approach?
+14. What is reconciliation ?
+15. How do you prevent unnecessary re-renders in React components

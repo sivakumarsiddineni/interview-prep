@@ -18,38 +18,28 @@ lengthOfLongestSubstring('abcabcdef')
 // output : 6 
 // Valid Parentheses
 
-let array = [3, 4, -1, 2, 5, -3, 6];
+function maxValueFind(nums, k) {
+    let windowSum = 0;
 
-function minValueFind(array,target){
-    let maxWindow = 0
-    let sumWindow = 0;
-
-    for(let i=0; i<target; i++){
-          sumWindow += array[i]
-          if(sumWindow<0){
-             sumWindow =0
-          }
-          console.log(sumWindow);
-
-        sumWindow = Math.min(sumWindow);
+    // First window
+    for (let i = 0; i < k; i++) {
+        windowSum += nums[i];
     }
 
+    let maxSum = windowSum;
 
-    maxWindow = sumWindow;
+    // Slide window
+    for (let i = k; i < nums.length; i++) {
+        windowSum = windowSum - nums[i - k] + nums[i];
 
-    for(let i=target; i<array.length;i++){
-        maxWindow += array[i] - array[i-target];
-         if(maxWindow<0){
-             maxWindow =0
-          }
-        sumWindow = Math.min(sumWindow,maxWindow)
+        maxSum = Math.max(maxSum, windowSum);
     }
 
-
-   return sumWindow;
-
+    return maxSum;
 }
 
-minValueFind(array,3);
+let array = [3, 4, -1, 2, 5, -3, 6];
+
+console.log(maxValueFind(array, 3));
 
 

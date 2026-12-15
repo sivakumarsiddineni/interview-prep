@@ -1,3 +1,31 @@
+// - What’s the difference between == and ===?
+// - How does this actually work?
+// - What is a closure?
+// - Why does setTimeout(fn, 0) not run immediately?
+// - Microtask vs macrotask?
+// - Promise.all() vs Promise.allSettled()?
+// - Debouncing vs throttling?
+
+// You have probably seen these before. But could you explain them clearly in an interview without searching? 
+// That’s why I created:
+// 🔥 100 JavaScript Interview Questions & Answers
+// From beginner → intermediate → advanced → production-level JavaScript, covering:
+// - JavaScript Fundamentals
+// - Variables & Data Types
+// - Functions, Scope & Closures
+// - Arrays & Objects
+// - Prototypes & OOP
+// - DOM & Browser APIs
+// - Async JavaScript & Event Loop
+// - Promises & async/await
+// - ES6+
+// - Memory & Performance
+// - APIs & Web Security
+// - Testing
+// - Advanced & Production JavaScript
+// No long theory. Just 100 questions worth knowing before your next JavaScript interview.
+// 📌 Save this carousel - you won’t remember all 100 today.
+
 (async function () {
   console.log("Start");
 

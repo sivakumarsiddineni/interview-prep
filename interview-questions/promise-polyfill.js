@@ -34,7 +34,6 @@ const p3 = Promise.resolve(30);
 
 Promise.myAll([p1,p2,p3]).then(console.log); 
 // [10, 20, 30]
-
 // promise race polyfill
 Promise.myRace = function (promises) {
   return new Promise((resolve, reject) => {
@@ -73,5 +72,36 @@ Promise.myAny = function (promises){
     })
 }
 
-
 // what tokens are send in headers can i send coikes ?
+
+
+Promise.any = function(promises){
+    return new Promise((resolve,reject)=>{
+          let result = [];
+          let completed = 0;
+        
+        promises.forEach((res,index)=>{
+             Promise.resolve(res).then((data)=>{
+                    result[index] = { status:"fulfilled", val : data }
+             }).catch((err)=>{
+                  result[index] = { status: "rejected", val : err }
+             }).finally(()=>{
+                completed++;
+                if(promises.length === completed){
+                  resolve(result)
+                }
+             })
+        })
+    })
+}
+
+
+// const p1 = Promise.resolve(10);
+// const p2 = Promise.resolve(20);
+// const p3 = Promise.reject(30);
+
+Promise.any([p1,p2,p3]).then((res)=>{
+    console.log(res);
+}).catch((err)=>{
+     console.log(err)
+})

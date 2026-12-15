@@ -1,24 +1,59 @@
 
-function maxProfit(arr) {
-    let min = arr[0];
-    let maxProfit = 0;
 
-    for (let i = 0; i < arr.length; i++) {
 
-        if (arr[i] - min > maxProfit) {
-            maxProfit = arr[i]
-        }
+
+function returnTheMoney(denominations, amount) {
+    denominations.sort((a, b) => b - a);
+
+    const result = [];
+
+    for (const note of denominations) {
         
-        if (arr[i] < min) {
-            min = arr[i]
+        while (amount >= note) {
+            result.push(note);
+            amount -= note;
         }
     }
-    return maxProfit
+
+    if (amount !== 0) {
+        return "Cannot make exact amount";
+    }
+
+    return result;
 }
 
+console.log(returnTheMoney([500, 200, 100, 50, 10], 860));
+// [500, 200, 100, 50, 10]
 
-console.log(maxProfit([7, 1, 5, 3, 6, 4]), 'output');
+console.log(returnTheMoney([500, 200, 100, 50, 10], 1200));
+// [500, 500, 200]
 
+
+let prices = [100, 120, 90, 200, 150];
+
+function maxProfit(arr) {
+    let minPrice = arr[0];
+    let maxProfit = 0;
+
+    for (let i = 1; i < arr.length; i++) {
+
+        // Profit if we buy at minPrice and sell today
+        let profit = arr[i] - minPrice;
+
+        if (profit > maxProfit) {
+            maxProfit = profit;
+        }
+
+        // Update minimum buying price
+        if (arr[i] < minPrice) {
+            minPrice = arr[i];
+        }
+    }
+
+    return maxProfit;
+}
+
+console.log(maxProfit(prices)); // 110
 
 function mergeIntervals(intervals) {
     intervals.sort((a,b)=> a[0] - b[0]);
@@ -33,7 +68,6 @@ function mergeIntervals(intervals) {
     }
 
   return ans
-  
 }
 
 console.log(mergeIntervals([[1,3], [2,6], [8,10], [15,18]]))
@@ -79,8 +113,6 @@ function minBitFlips(start,goal){
 console.log(minBitFlips(10, 7)); 
 
 
-
-
 /**
 
 * Modify the fn1, fn2, and fn3 implementations
@@ -110,7 +142,7 @@ const stack = [];
 //stack.push(async (n) =>n, async (n)=>n+1, async (n)=> n+2);
 
 
- function fn1(arg){
+function fn1(arg){
     console.log(arg);
 }
 
@@ -232,3 +264,58 @@ const fn2 = outer();
 fn1();
 fn1();
 fn2();
+
+
+// LazyMan("Tony");
+// // Hi I am Tony
+// LazyMan("Tony").eat("Lunch");
+// // Hi I am Tony
+// // Eat Lunch
+
+// LazyMan("Tony")
+//     .eat("Breakfast")
+//     .sleep(2)
+//     .eat("Lunch");
+// // Hi I am Tony
+// // Eat Breakfast
+// // (wait 2 sec)
+// // Wake up after 2
+// // Eat Lunch
+
+
+// LazyMan("Tony")
+//     .sleepFirst(3)
+//     .eat("Breakfast");
+// // (wait 3 sec)
+// // Wake up after 3
+// // Hi I am Tony
+// // Eat Breakfast
+
+ //class method implementation 
+
+
+const data1 = [
+  { category: 'Health', count: 10 },
+  { category: 'Travel', count: 5 },
+  { category: 'Health', count: 7 }
+];
+
+function findCategory(arr) {
+  const map = new Map();
+
+  for (const item of arr) {
+    if (!map.has(item.category)) {
+      map.set(item.category, item.count);
+    } else {
+      map.set(
+        item.category,
+        map.get(item.category) + item.count
+      );
+    }
+  }
+
+  return Object.fromEntries(map);
+}
+
+console.log(findCategory(data1));
+// { Health: 17, Travel: 5 }

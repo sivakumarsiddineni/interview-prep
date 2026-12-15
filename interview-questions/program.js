@@ -24,6 +24,90 @@
 // 24. Find the Shortest Word in a String 
 // 25. Find the Longest Palindromic Substring
 
+// 1. Two Pointers: 167, 26, 15, 42
+// 2. Binary Search: 704, 33, 240, 410
+// 3. Heap / Top K: 215, 347, 23, 295
+// 4. Tree DFS: 104, 112, 124, 297
+// 5. Tree BFS / Level Order: 102, 103, 199, 127
+// 6. Backtracking: 78, 46, 39, 51
+// 7. 1D DP: 70, 198, 139, 300
+// 8. Knapsack DP: 416, 322, 494, 474
+// 9. Grid DP: 62, 64, 221, 174
+// 10. Monotonic Stack: 496, 739, 84, 85
+// 11. Hashing: 1, 49, 128, 340
+// 12. Linked List: 206, 92, 25, 138
+// 13. Fast/Slow Pointers: 876, 141, 142, 287
+// 14. Intervals: 252, 56, 253, 57
+// 15. Graph BFS / DFS: 200, 695, 127, 815
+// 16. Topological Sort: 207, 210, 269, 1136
+// 17. Union Find: 547, 684, 721, 1319
+// 18. Trie: 208, 211, 212, 1032
+// 19. Greedy: 55, 45, 134, 621
+// 20. String DP: 5, 1143, 72, 10
+// 21. Prefix Sum: 1480, 560, 525, 974
+// array of strings first repeating character group by first character
+
+// What is hoisting?
+// • What are closures?
+// • Explain React Fiber.
+// • What is code splitting?
+// • Explain lazy loading.
+// • What is tree shaking?
+// • Explain CORS in simple terms.
+// • What causes UI jank?
+// • What are stale closures in React?
+// • Explain optimistic UI updates.
+// • Difference between CSR and SSR?
+// • Explain prototypal inheritance.
+// • Difference between shallow copy and deep copy?
+// • What causes memory leaks in React apps?
+// • Explain repaint vs reflow vs compositing.
+// • How does React batching improve rendering?
+// • Explain debounce and throttle with examples.
+// • How does browser rendering work internally?
+// • How do you optimize bundle size in React?
+// • How do you avoid unnecessary re-renders?
+// • Explain controlled vs uncontrolled components.
+// • Difference between localStorage and sessionStorage?
+// • Explain authentication vs authorization.
+// • How do refresh tokens work internally?
+// • How do you securely store tokens in frontend apps?
+// • Explain race conditions in frontend applications.
+// • How do you cancel ongoing API requests in React?
+// • Explain hydration mismatch and why it happens.
+// • How does React reconciliation work internally?
+// • Explain browser caching strategies with examples.
+// • How do you debug frontend performance bottlenecks?
+// • How would you optimize a slow-loading React app?
+// • Explain the JavaScript event loop step by step.
+// • Difference between synchronous and asynchronous JavaScript?
+// • How do you handle API retries and failures gracefully?
+// • Explain JWT authentication end-to-end with refresh flow.
+// • How do service workers improve frontend applications?
+// • How would you design state management for large applications?
+// • Explain accessibility best practices in frontend development.
+// • Difference between SSR, CSR, SSG, ISR, and hydration?
+// • How do you implement infinite scrolling efficiently?
+// • What happens internally when a user types a URL in the browser?
+// • Explain frontend security vulnerabilities developers should know.
+// • How do you monitor frontend applications in production?
+// • How would you optimize an eCommerce product listing page?
+// • Tell me about a difficult production bug you solved recently.
+// • How would you architect a scalable frontend application?
+
+
+function isDigitsOnly(str){
+  
+    for(let char of str){
+       if(char < '0' && char > '9'){
+          return false
+       }
+    }
+   
+   return true;
+}
+console.log(isDigitsOnly("007")); 
+
 
 function replaceSpaces(str) {
   return str.replaceAll(' ', '%20');
@@ -43,6 +127,22 @@ function createAcronym(sentence) {
 
 console.log(createAcronym("As Soon As Possible"));
 // ASAP
+
+
+function factorial(n){
+    if(n < 0){
+      return "Factorial is not defined for negative numbers";
+    }
+    
+    if(n === 0 || n === 1){
+        return 1
+    }
+    
+    return n * factorial(n-1);
+}
+
+
+console.log(factorial(3)); // 120
 
 
 function isValidShuffle(str1,str2,result){
@@ -140,7 +240,7 @@ function bubbleSort(arr){
                  isSwapped = true
              }
          }
-
+         
     }
     
     return arr;
@@ -166,6 +266,14 @@ Function.prototype.myApply = function (context,...args){
     let result = context[fn](...args)
     return result;
 }
+
+Function.prototype.myBind = function(context, ...args) { 
+    const fn = this; 
+    return function(...newArgs)
+      { 
+        return fn.myApply(context, [...args, ...newArgs]); 
+    }; 
+};
 
 function sayHello(age) {
   console.log(`Hello ${this.name}, age ${age}`);
@@ -204,7 +312,7 @@ function macConsigutiveOnes(arr){
             maxCount = Math.max(currentCount,maxCount);
             currentCount = 0;
         }
-    }
+    }   
    
    return maxCount
 }
@@ -222,6 +330,18 @@ function findMissingNumberInArray(arr){
 
 
 console.log(findMissingNumberInArray([3,0,1,4]));
+
+function findMissingNumber(arr){
+    let set = new Set(arr);
+    
+    for(let i=0; i <= arr.length; i++){
+        if(!set.has(i)){
+            return i
+        }
+    }
+    
+}
+console.log(findMissingNumber([3, 0, 1, 4])); // 2
 
 // ouput 2
 
@@ -249,7 +369,7 @@ mergeTwoSortedArrays([1, 2, 3, 0, 0, 0], 3, [2, 4, 5], 3);
 
 
 // run sequential tasks 
-// implementt a function run sequentailly  tasks  that excutes an array of functions in sequence returning final result
+// implement a function run sequentailly  tasks  that excutes an array of functions in sequence returning final result
 async function runSequentially(tasks){
     let result = null;
     for(let task of tasks){

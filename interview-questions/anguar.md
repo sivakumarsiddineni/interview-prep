@@ -47,3 +47,84 @@ javascript is synchronous or asynchornous
 30   What are some common memory leaks in Angular and how do you prevent them?
 
 
+
+
+Recently appeared for a React.js + Node.js Full Stack Developer interview at Cognizant.
+
+The process had 3 rounds — Screening, Technical & HR.
+
+━━━━━━━━━━━━━━
+
+🧑‍💻 ROUND 1 — SCREENING | 30 MIN
+
+Focused mainly on fundamentals:
+
+⚛️ React.js
+
+- Props vs State
+- Hooks & useEffect
+- Component communication
+- Rendering & API integration
+
+🟨 JavaScript
+
+- var / let / const
+- Closures
+- Promises & async/await
+- Array methods & ES6
+
+🟢 Node.js
+
+- Node.js fundamentals
+- REST APIs
+- HTTP methods & status codes
+- Express.js & middleware
+
+━━━━━━━━━━━━━━
+
+🔥 ROUND 2 — TECHNICAL | 1 HOUR
+
+This round went deeper into JavaScript, React.js & Node.js, along with hands-on tasks.
+
+🟨 JavaScript Questions
+
+- Explain closures with a real use case.
+- How does the Event Loop work?
+- Promises vs async/await
+- Difference between map(), filter() and reduce()
+- What is the difference between shallow and deep copy?
+- What happens when multiple async operations execute together?
+
+⚛️ React.js Questions
+
+- How does re-rendering work in React?
+- Explain useEffect and its dependency array.
+- useMemo vs useCallback
+- How do you optimize unnecessary re-renders?
+- Props vs State
+- How would you handle API calls and loading/error states?
+
+🟢 Node.js Questions
+
+- How does Node.js handle asynchronous operations?
+- Explain middleware in Express.js.
+- How do you create a REST API endpoint?
+- How do you handle errors in an API?
+- How would you read and return data from a JSON file?
+
+🛠️ React Hands-on
+
+They provided a JSON file and asked to:
+
+- Create a React component
+- Pass the JSON as a prop
+- Access the data
+- Display the required information
+
+🔗 Node.js + React Hands-on
+
+A JSON file was provided on the backend.
+
+The task was to create a custom Node.js/Express endpoint, return the JSON data, and consume that API from React.
+
+JSON → Node.js API → React fetch → UI
